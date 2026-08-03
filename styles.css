@@ -1,0 +1,1275 @@
+/* ==========================================================================
+   1. VARIABLES 
+   ========================================================================== */
+:root {
+    --bg-card: rgba(15, 23, 42, 0.82);
+    --bg-surface: rgba(15, 23, 42, 0.90);
+    --bg-input: #f1f5f9;
+    --bg-hover: rgba(30, 41, 59, 0.92);
+    --bg-body: #0f172a;
+    
+    --accent-primary: #8b5cf6;
+    --accent-primary-hover: #a78bfa;
+    --accent-glow: rgba(139, 92, 246, 0.25);
+    --accent-success: #22c55e;
+    --accent-warning: #f59e0b;
+    --accent-danger: #ef4444;
+    --accent-info: #06b6d4;
+    
+    /* Fixed: Proper variable syntax */
+    --text-primary: #ffffff;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --text-white: #ffffff;
+    
+    /* Softer shadows since cards are now solid */
+    --text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    --text-shadow-light: 0 1px 2px rgba(0, 0, 0, 0.4);
+    
+    --border-subtle: rgba(255, 255, 255, 0.12);
+    --border-medium: rgba(255, 255, 255, 0.22);
+    
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
+    
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.30);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.40);
+    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.50);
+    --shadow-glow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+    
+    --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   2. GLOBAL RESET & BASE
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background: 
+        linear-gradient(
+            rgba(0, 0, 0, 0.60),
+            rgba(0, 0, 0, 0.75)
+        ),
+        url('amos2.jpg');
+    color: var(--text-primary);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+}
+.page-title,
+.dashboard-container,
+#dashboard,
+#next-match,
+#preparation,
+#squad,
+#training,
+#feedback,
+#statistics,
+#player-status,
+#match-stats,
+#match-preparation,
+#field-squad,
+#team-performance {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+}
+/* Only apply subtle shadow to large headings, not every element */
+h1, h2, h3, .page-title h1, .page-title h2 {
+    text-shadow: var(--text-shadow);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: var(--transition);
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+button, input, textarea, select {
+    font: inherit;
+    color: inherit;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-body);
+}
+::-webkit-scrollbar-thumb {
+    background: #475569;
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* ==========================================================================
+   3. NAVBAR — DARK GLASS
+   ========================================================================== */
+
+.navbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 64px;
+    z-index: 999999 !important;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: rgba(15, 23, 42, 0.95) !important;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid var(--border-subtle);
+    color: #8b5cf6;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    font-size: 24px;
+    color: var(--accent-primary);
+    text-shadow: none;
+}
+
+.logo h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.5px;
+    text-shadow: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    flex: 1;
+    justify-content: center;
+    margin: 0 24px;
+}
+
+.nav-links li a {
+    display: flex;
+    align-items: center;
+    padding: 10px 16px;
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    white-space: nowrap;
+    text-shadow: none;
+}
+
+.nav-links li a:hover {
+    color:#8b5cf6;
+    background: rgba(255, 255, 255, 0.08);
+    text-shadow: none;
+}
+
+.nav-links li.active a {
+    color: #ffffff;
+    background: var(--accent-glow);
+    box-shadow: inset 0 0 0 1px rgba(139, 92, 246, 0.30);
+}
+
+.nav-links li a i {
+    font-size: 15px;
+    width: 18px;
+    text-align: center;
+}
+.profile {
+    display: flex !important;
+    align-items: center;
+    gap: 16px;
+    color: var(--text-secondary);
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-right: auto;  
+}
+
+
+.profile a i,
+.profile i {
+    color: gold;
+    transition: var(--transition);
+    cursor: pointer;
+    text-shadow: none;
+}
+
+.profile a:hover i,
+.profile i:hover {
+    color: #ffffff;
+    transform: translateY(-1px);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-primary);
+    text-shadow: none;
+}
+
+/* ==========================================================================
+   4. PAGE TITLE & SECTION HEADERS
+   ========================================================================== */
+.page-title {
+    text-align: center;
+    padding: 24px 16px 16px;
+}
+
+.page-title h1, .page-title h2 {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.75rem;
+    letter-spacing: -0.5px;
+    text-shadow: var(--text-shadow);
+}
+
+
+
+/* ==========================================================================
+   5. DASHBOARD LAYOUT & GRID
+   ========================================================================== */
+.dashboard-container {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+    gap: 20px;
+    align-items: start;
+}
+
+.grid-column {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+}
+
+.hc-responsive-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 20px;
+}
+
+/* ==========================================================================
+   6. CARDS — DARK GLASS (READABLE ON ANY IMAGE)
+   ========================================================================== */
+/* Force ALL cards and containers to dark glass — catch common classes */
+.card,
+.hc-kbd-card,
+.strategy-card,
+.communication-card,
+.hc-kbd-cluster,
+.hc-squad-card,
+.hc-training-card,
+.hc-form-card,
+.hc-panel,
+.form-container,
+.panel,
+.squad-container,
+.training-container,
+[ class*="card" ],
+[ class*="panel" ] {
+    background: rgba(15, 23, 42, 0.88) !important;
+    border: 1px solid var(--border-subtle);
+    border-radius: 22px;
+    overflow: hidden;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+    position: relative;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* HOVER STATE — Separate from base */
+.card:hover,
+.hc-kbd-card:hover,
+.strategy-card:hover,
+.hc-kbd-cluster:hover,
+.communication-card:hover,
+.hc-squad-card:hover,
+.hc-training-card:hover,
+.hc-form-card:hover,
+.hc-panel:hover,
+.form-container:hover,
+.panel:hover,
+.squad-container:hover,
+.training-container:hover,
+[ class*="card" ]:hover,
+[ class*="panel" ]:hover {
+    transform: translateY(-6px);
+    border: 1px solid var(--accent-primary-hover);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.60), 0 0 25px var(--accent-glow);
+    background: rgba(30, 41, 59, 0.95) !important;
+}
+
+/* Text color change on hover — WHITE for visibility */
+.card:hover h1,
+.card:hover h2,
+.card:hover h3,
+.card:hover label,
+.card:hover span,
+.card:hover p,
+.card:hover div,
+.hc-kbd-card:hover h1,
+.hc-kbd-card:hover h2,
+.hc-kbd-card:hover h3,
+.hc-kbd-card:hover label,
+.hc-kbd-card:hover span,
+.hc-kbd-card:hover p,
+.hc-kbd-card:hover div,
+.hc-kbd-cluster:hover h1,
+.hc-kbd-cluster:hover h2,
+.hc-kbd-cluster:hover h3,
+.hc-kbd-cluster:hover label,
+.hc-kbd-cluster:hover span,
+.hc-kbd-cluster:hover p,
+.hc-kbd-cluster:hover div,
+.strategy-card:hover h1,
+.strategy-card:hover h2,
+.strategy-card:hover h3,
+.strategy-card:hover label,
+.strategy-card:hover span,
+.strategy-card:hover p,
+.strategy-card:hover div,
+.communication-card:hover h1,
+.communication-card:hover h2,
+.communication-card:hover h3,
+.communication-card:hover label,
+.communication-card:hover span,
+.communication-card:hover p,
+.communication-card:hover div,
+.hc-squad-card:hover *,
+.hc-training-card:hover *,
+.hc-form-card:hover *,
+.hc-panel:hover *,
+.form-container:hover *,
+.panel:hover *,
+.squad-container:hover *,
+.training-container:hover *,
+[ class*="card" ]:hover *,
+[ class*="panel" ]:hover * {
+    color: #38bdf8 !important;
+}
+
+
+/* Keep form controls readable (don't force white text on inputs) */
+.card:hover input,
+.card:hover textarea,
+.card:hover select,
+.card:hover button,
+.hc-kbd-card:hover input,
+.hc-kbd-card:hover textarea,
+.hc-kbd-card:hover select,
+.hc-kbd-card:hover button,
+.hc-kbd-cluster:hover input,
+.hc-kbd-cluster:hover textarea,
+.hc-kbd-cluster:hover select,
+.hc-kbd-cluster:hover button,
+.strategy-card:hover input,
+.strategy-card:hover textarea,
+.strategy-card:hover select,
+.strategy-card:hover button,
+.communication-card:hover input,
+.communication-card:hover textarea,
+.communication-card:hover select,
+.communication-card:hover button,
+.hc-squad-card:hover input,
+.hc-squad-card:hover textarea,
+.hc-squad-card:hover select,
+.hc-squad-card:hover button,
+.hc-training-card:hover input,
+.hc-training-card:hover textarea,
+.hc-training-card:hover select,
+.hc-training-card:hover button,
+.hc-form-card:hover input,
+.hc-form-card:hover textarea,
+.hc-form-card:hover select,
+.hc-form-card:hover button,
+.hc-panel:hover input,
+.hc-panel:hover textarea,
+.hc-panel:hover select,
+.hc-panel:hover button,
+.form-container:hover input,
+.form-container:hover textarea,
+.form-container:hover select,
+.form-container:hover button,
+.panel:hover input,
+.panel:hover textarea,
+.panel:hover select,
+.panel:hover button,
+.squad-container:hover input,
+.squad-container:hover textarea,
+.squad-container:hover select,
+.squad-container:hover button,
+.training-container:hover input,
+.training-container:hover textarea,
+.training-container:hover select,
+.training-container:hover button,
+[ class*="card" ]:hover input,
+[ class*="card" ]:hover textarea,
+[ class*="card" ]:hover select,
+[ class*="card" ]:hover button,
+[ class*="panel" ]:hover input,
+[ class*="panel" ]:hover textarea,
+[ class*="panel" ]:hover select,
+[ class*="panel" ]:hover button {
+    color: #0f172a !important;
+}
+
+/* Specific overrides for Performance/Statistics cards */
+#team-performance .hc-kbd-card:hover,
+#team-performance .hc-kbd-cluster:hover,
+#statistics .hc-kbd-card:hover,
+#statistics .hc-kbd-cluster:hover,
+#match-stats .hc-kbd-card:hover,
+#match-stats .hc-kbd-cluster:hover,
+#squad .card:hover,
+#squad .hc-kbd-card:hover,
+#training .card:hover,
+#training .hc-kbd-card:hover {
+    background: rgba(30, 41, 59, 0.95) !important;
+}
+
+/* Card headings with clean readable style */
+.card h1,
+.card h2,
+.card h3,
+.hc-kbd-card h1,
+.hc-kbd-card h2,
+.hc-kbd-card h3,
+.card-header-flex h2,
+.hc-kbd-header h2,
+.strategy-card h2,
+.communication-card h2,
+.hc-squad-card h2,
+.hc-training-card h2,
+.hc-form-card h2,
+.hc-panel h2,
+.form-container h2,
+.panel h2,
+.squad-container h2,
+.training-container h2,
+[ class*="card" ] h2,
+[ class*="panel" ] h2 {
+    color: #ffffff;
+    font-weight: 700;
+    margin-bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    background: rgba(0,0,0,0.45);
+    padding: 8px 16px;
+    border-radius: 30px;
+    text-shadow: none;
+}
+
+.card h3, .hc-kbd-card h3 {
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    text-shadow: none;
+}
+
+/* ==========================================================================
+   7. FORM CONTROLS — LIGHT (STAYS READABLE)
+   ========================================================================== */
+input[type="text"],
+input[type="datetime-local"],
+input[type="date"],
+input[type="time"],
+textarea,
+select,
+.wireframe-dropdown,
+.roster-wireframe-table input,
+.status-dropdown {
+    width: 100%;
+    padding: 10px 14px;
+    background: #f8fafc !important;
+    border: 1px solid #94a3b8;
+    border-radius: 16px;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    outline: none;
+    color: #0f172a !important;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-glow);
+    background: #ffffff !important;
+}
+
+/* Ensure select dropdown options are always readable */
+select option {
+    background: #1e293b;
+    color: #f1f5f9;
+    font-size: 0.9rem;
+}
+
+select option:hover,
+select option:focus,
+select option:checked {
+    background: var(--accent-primary);
+    color: #ffffff;
+}
+
+textarea::placeholder,
+input::placeholder {
+    color: #64748b;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ==========================================================================
+   8. NEXT MATCH COUNTDOWN
+   ========================================================================== */
+.next-match-bar-card{
+    margin-top: 8px;
+        margin-left: auto;
+    margin-right: auto;
+
+    padding: 18px 25px;
+    border-radius: 12px;
+    max-width : 900px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-medium);
+    box-shadow: var(--shadow-md);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+.next-match-flex-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.flex-title-row{
+    font-size:1.1rem;
+    font-weight:800;
+    color:var(--text-primary);
+    text-transform:uppercase;
+}
+
+.opponent-badge-title{
+    font-size:1.3rem;
+    font-weight:800;
+    color:var(--text-white);
+}
+.time-badge-counter {
+
+    color: var(--accent-primary);
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 2px 2px ;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-medium);
+    background: rgba(0, 0, 0, 0.30);
+    display: inline-block;
+    white-space: nowrap;
+    text-align: center;
+    font-family: 'SF Mono', 'Courier New', monospace;
+    text-shadow: none;
+}
+
+.hidden-inputs-carrier {
+    display: none;
+    padding: 20px;
+    margin-top: 12px;
+    background: var(--bg-body);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+}
+
+/* ==========================================================================
+   9. BUTTONS
+   ========================================================================== */
+.hc-kbd-btn-primary,
+.save-btn-split,
+.btn-blue,
+.btn-green,
+#hcSaveTrainingBtn,
+#hcCommitSessionBtn,
+#broadcast-btn,
+#hcSubmitAnonFeedbackBtn,
+#hcInlineRegisterBtn {
+    padding: 10px 18px;
+    background: var(--accent-primary);
+    color: var(--text-white);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: var(--transition);
+    box-shadow: 0 2px 8px rgba(139, 92, 246, 0.30);
+    text-shadow: none;
+}
+
+.hc-kbd-btn-primary:hover,
+.btn-blue:hover,
+#hcSaveTrainingBtn:hover,
+#broadcast-btn:hover {
+    background: var(--accent-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(139, 92, 246, 0.45);
+}
+
+.btn-green,
+#hcCommitSessionBtn {
+    background: var(--accent-success);
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.30);
+}
+
+.btn-green:hover,
+#hcCommitSessionBtn:hover {
+    background: #16a34a;
+    box-shadow: 0 4px 14px rgba(34, 197, 94, 0.40);
+}
+
+#hcSubmitAnonFeedbackBtn {
+    background: #334155;
+    box-shadow: none;
+}
+
+#hcSubmitAnonFeedbackBtn:hover {
+    background: #1e293b;
+}
+
+#hcInlineRegisterBtn {
+    background: var(--accent-primary);
+}
+
+.save-btn-split {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+}
+
+.hc-kbd-btn-success {
+    background: var(--accent-success);
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    text-shadow: none;
+}
+
+.hc-kbd-btn-success:hover {
+    background: #16a34a;
+}
+
+/* ==========================================================================
+   10. SQUAD READINESS & METRICS
+   ========================================================================== */
+.hc-readiness-metrics-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.metric-pill {
+    flex: 1;
+    min-width: 120px;
+    padding: 12px;
+    text-align: center;
+    border-radius: var(--radius-sm);
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 1px solid var(--border-subtle);
+    background: rgba(15, 23, 42, 0.60);
+    color: var(--text-secondary);
+    transition: var(--transition);
+    text-shadow: none;
+}
+
+.metric-pill.active-green {
+    background: rgba(34, 197, 94, 0.18);
+    border-color: rgba(34, 197, 94, 0.40);
+    color: #4ade80;
+}
+
+.metric-pill.active-orange {
+    background: rgba(245, 158, 11, 0.18);
+    border-color: rgba(245, 158, 11, 0.40);
+    color: #fbbf24;
+}
+
+.metric-pill.active-red {
+    background: rgba(239, 68, 68, 0.18);
+    border-color: rgba(239, 68, 68, 0.40);
+    color: #f87171;
+}
+
+.badge-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    background: rgba(255, 255, 255, 0.10);
+    color: var(--text-secondary);
+    text-shadow: none;
+}
+
+.badge-count.gray {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-muted);
+}
+
+.hc-squad-readiness-stack {
+    display: grid;
+    gap: 10px;
+}
+
+.hc-coach-entry-box {
+    margin: 16px 0;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px dashed var(--border-medium);
+    border-radius: var(--radius-sm);
+}
+
+.hc-coach-entry-box span {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-shadow: none;
+}
+
+/* ==========================================================================
+   11. COUNTER WIDGETS
+   ========================================================================== */
+.hc-tap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.hc-counter-widget {
+    background: rgba(15, 23, 42, 0.60) !important;
+    border: 1px solid var(--border-subtle) !important;
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition);
+}
+
+.hc-counter-widget:hover {
+    border-color: var(--border-medium);
+    transform: translateY(-2px);
+}
+
+.hc-counter-title {
+    color: var(--text-secondary) !important;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-shadow: none;
+}
+
+.hc-counter-value {
+    color: var(--text-primary) !important;
+    font-weight: 800;
+    font-size: 1.5rem;
+    text-shadow: none;
+}
+
+.hc-counter-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.hc-counter-controls button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    font-weight: 800;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: none;
+}
+
+.hc-increment {
+    background: var(--accent-success);
+    color: white;
+}
+
+.hc-increment:hover {
+    background: #16a34a;
+    transform: scale(1.1);
+}
+
+.hc-decrement {
+    background: var(--accent-danger);
+    color: white;
+}
+
+.hc-decrement:hover {
+    background: #dc2626;
+    transform: scale(1.1);
+}
+
+/* ==========================================================================
+   12. TABLES & ROSTERS
+   ========================================================================== */
+.roster-preview-block {
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.roster-wireframe-table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.roster-wireframe-table th,
+.roster-wireframe-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.roster-wireframe-table th {
+    background: rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-shadow: none;
+}
+
+.roster-wireframe-table td {
+    color: #f1f5f9;
+    text-shadow: none;
+}
+
+.roster-wireframe-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.status-dropdown {
+    cursor: pointer;
+    font-weight: 600;
+    color: white;
+    border: none;
+    text-shadow: none;
+}
+
+.select-green {
+    background: var(--accent-success) !important;
+}
+
+.select-red {
+    background: var(--accent-danger) !important;
+}
+
+.select-yellow {
+    background: var(--accent-warning) !important;
+}
+
+.hc-kbd-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.hc-kbd-table th {
+    background: rgba(0, 0, 0, 0.55);
+    color: #ffffff;
+    padding: 12px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    text-align: left;
+    border-bottom: 2px solid var(--border-medium);
+    text-shadow: none;
+}
+
+.hc-kbd-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+    color: #f1f5f9;
+    text-shadow: none;
+}
+
+.hc-kbd-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.hc-kbd-table-scroll {
+    overflow-x: auto;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   13. COMMUNICATION & DROPDOWNS
+   ========================================================================== */
+.wireframe-select-container {
+    position: relative;
+    border: 1px solid var(--border-medium);
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.08);
+    font-weight: 600;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: var(--transition);
+    text-shadow: none;
+}
+
+.wireframe-select-container:hover {
+    border-color: var(--accent-primary);
+}
+
+.select-dropdown-options {
+    display: none;
+    position: absolute;
+    width: 100%;
+    left: 0;
+    top: 110%;
+    z-index: 999;
+    list-style: none;
+    padding: 6px;
+    margin: 0;
+    background: #1e293b;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-lg);
+}
+
+.select-dropdown-options li {
+    padding: 10px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: var(--transition);
+    color: #e2e8f0;
+    font-size: 0.9rem;
+    text-shadow: none;
+}
+
+.select-dropdown-options li:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #ffffff;
+}
+
+.select-dropdown-options li:not(:last-child) {
+    margin-bottom: 2px;
+}
+
+.sub-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 6px;
+    text-shadow: none;
+}
+
+#message-input-wrapper {
+    margin-top: 24px;
+}
+
+/* ==========================================================================
+   14. STATISTICS & GRAPHS
+   ========================================================================== */
+.hc-kbd-hero-score {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#hcLiveRatingDisplay {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent-primary);
+    text-shadow: none;
+}
+
+.hc-kbd-pill {
+    background: rgba(15, 23, 42, 0.60);
+    border: 1px solid var(--border-subtle);
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    text-align: center;
+    transition: var(--transition);
+}
+
+.hc-kbd-pill:hover {
+    border-color: var(--border-medium);
+    transform: translateY(-2px);
+}
+
+.hc-pill-lbl {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+    text-shadow: none;
+}
+
+.hc-pill-val {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-shadow: none;
+}
+
+.hc-kbd-svg-wrapper {
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    background: rgba(15, 23, 42, 0.50);
+    overflow: hidden;
+    height: 140px;
+}
+
+#hcTeamEfficiencyBadge {
+    background: var(--accent-success);
+    color: white;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.30);
+    text-shadow: none;
+}
+
+/* ==========================================================================
+   15. INPUT GROUPS & INLINE LAYOUTS
+   ========================================================================== */
+.hc-kbd-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.hc-kbd-inline-inputs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.hc-kbd-input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.card-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+/* ==========================================================================
+   16. FOOTER
+   ========================================================================== */
+footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(15, 23, 42, 0.95);
+    backdrop-filter: blur(10px);
+    border-top: 1px solid var(--border-subtle);
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    color: var(--text-white);
+    z-index: 1000;
+    letter-spacing: 0.5px;
+    text-shadow: none;
+}
+
+/* ==========================================================================
+   17. RESPONSIVENESS
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .hc-responsive-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .navbar {
+        padding: 12px 16px;
+        position: relative;
+    }
+    .menu-toggle {
+        display: block;
+    }
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        background: rgba(15, 23, 42, 0.98);
+        padding: 16px;
+        gap: 8px;
+        box-shadow: var(--shadow-lg);
+        z-index: 999;
+        border-top: 1px solid var(--border-subtle);
+    }
+    .nav-links.active {
+        display: flex;
+    }
+    .profile {
+        display: none;
+    }
+    .nav-links li a {
+        width: 100%;
+        justify-content: flex-start;
+        color: #e2e8f0;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        padding: 16px;
+    }
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .hc-kbd-inline-inputs {
+        grid-template-columns: 1fr;
+    }
+    .next-match-flex-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .time-badge-counter {
+        font-size: 1.25rem;
+        padding: 8px 16px;
+        width: 100%;
+        text-align: center;
+    }
+    .card,
+    .hc-kbd-card,
+    .strategy-card,
+    .communication-card,
+    .hc-squad-card,
+    .hc-training-card,
+    .hc-form-card,
+    .hc-panel,
+    .form-container,
+    .panel,
+    .squad-container,
+    .training-container,
+    [ class*="card" ],
+    [ class*="panel" ] {
+        padding: 16px;
+    }
+    .hc-kbd-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .hc-kbd-btn-primary {
+        width: 100%;
+        justify-content: center;
+    }
+    .hc-kbd-deck-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .card, .hc-kbd-card, .strategy-card, .communication-card,
+    .hc-squad-card, .hc-training-card, .hc-form-card, .hc-panel,
+    .form-container, .panel, .squad-container, .training-container,
+    [ class*="card" ], [ class*="panel" ] {
+        padding: 14px;
+    }
+}
