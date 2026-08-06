@@ -56,22 +56,20 @@ html {
 }
 
 body {
-    background:
+    background: 
         linear-gradient(
-            rgba(0, 0, 0, 0.25),
-            rgba(0, 0, 0, 0.35)
+            rgba(0, 0, 0, 0.60),
+            rgba(0, 0, 0, 0.75)
         ),
-        url("amos4.jpg") center center / cover no-repeat fixed;
-
+        url('amos4.jpg');
     color: var(--text-primary);
     font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     line-height: 1.6;
     overflow-x: hidden;
-    overflow-y: auto;
-    scroll-snap-type: y mandatory;
-
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
 }
 .page-title,
 .dashboard-container,
