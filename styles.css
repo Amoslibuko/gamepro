@@ -58,10 +58,10 @@ html {
 body {
     background: 
         linear-gradient(
-            rgba(0, 0, 0, 0.60),
-            rgba(0, 0, 0, 0.75)
+            rgba(0, 0, 0, 0.10),   /* Very light top tint for text contrast */
+            rgba(0, 0, 0, 0.20) 
         ),
-        url('amos4.jpg');
+        url('amos5.jpg');
     color: var(--text-primary);
     font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     line-height: 1.6;
