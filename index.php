@@ -245,7 +245,6 @@ require_once "auth.php";
 
 body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: #0f172a;
     color: #e2e8f0;
     padding: 40px 20px;
     min-height: 100vh;

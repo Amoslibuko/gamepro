@@ -56,20 +56,22 @@ html {
 }
 
 body {
-    background: 
+    background:
         linear-gradient(
-            rgba(0, 0, 0, 0.60),
-            rgba(0, 0, 0, 0.75)
+            rgba(0, 0, 0, 0.25),
+            rgba(0, 0, 0, 0.35)
         ),
-        url('amos2.jpg');
+        url("amos4.jpg") center center / cover no-repeat fixed;
+
     color: var(--text-primary);
     font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
     line-height: 1.6;
     overflow-x: hidden;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
     overflow-y: auto;
     scroll-snap-type: y mandatory;
+
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 .page-title,
 .dashboard-container,
@@ -145,7 +147,7 @@ button, input, textarea, select {
     align-items: center;
     justify-content: space-between;
 
-    background: rgba(15, 23, 42, 0.95) !important;
+    background: #1f9bcf!important;
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
 
@@ -347,7 +349,7 @@ button, input, textarea, select {
     background: rgba(30, 41, 59, 0.95) !important;
 }
 
-/* Text color change on hover — WHITE for visibility */
+/* Text color change on hover — blueshallow */
 .card:hover h1,
 .card:hover h2,
 .card:hover h3,
@@ -397,7 +399,7 @@ button, input, textarea, select {
 }
 
 
-/* Keep form controls readable (don't force white text on inputs) */
+/* Keep form controls readable (don't force blueshallow text on inputs) */
 .card:hover input,
 .card:hover textarea,
 .card:hover select,
@@ -503,7 +505,7 @@ button, input, textarea, select {
     align-items: center;
     gap: 10px;
     font-size: 1.15rem;
-    background: rgba(0,0,0,0.45);
+    background: #080404f1;
     padding: 8px 16px;
     border-radius: 30px;
     text-shadow: none;
@@ -589,7 +591,7 @@ textarea {
     padding: 18px 25px;
     border-radius: 12px;
     max-width : 900px;
-    background: var(--bg-card);
+    background: hsl(198, 71%, 42%) !important;
     border: 1px solid var(--border-medium);
     box-shadow: var(--shadow-md);
     backdrop-filter: blur(12px);
@@ -597,10 +599,10 @@ textarea {
 }
 .next-match-flex-header{
     display:flex;
-    justify-content:space-between;
+    gap: 20px;
     align-items:center;
-    gap:20px;
     flex-wrap:wrap;
+
 }
 
 .flex-title-row{
@@ -617,14 +619,13 @@ textarea {
 }
 .time-badge-counter {
 
-    color: var(--accent-primary);
+    color: blue;
     font-size: 2rem;
     font-weight: 800;
     letter-spacing: 2px;
     padding: 2px 2px ;
     border-radius: var(--radius-sm);
     border: 1px solid var(--border-medium);
-    background: rgba(0, 0, 0, 0.30);
     display: inline-block;
     white-space: nowrap;
     text-align: center;
@@ -681,13 +682,13 @@ textarea {
 .btn-green,
 #hcCommitSessionBtn {
     background: var(--accent-success);
-    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.30);
+    box-shadow: 0 2px 8px rgba(1, 5, 2, 0.3);
 }
 
 .btn-green:hover,
 #hcCommitSessionBtn:hover {
-    background: #16a34a;
-    box-shadow: 0 4px 14px rgba(34, 197, 94, 0.40);
+    background: #010904;
+    box-shadow: 0 4px 14px rgba(0, 4, 2, 0.4);
 }
 
 #hcSubmitAnonFeedbackBtn {
@@ -721,7 +722,7 @@ textarea {
 }
 
 .hc-kbd-btn-success:hover {
-    background: #16a34a;
+    background: #000602;
 }
 
 /* ==========================================================================
@@ -1107,7 +1108,7 @@ textarea {
     border-radius: 999px;
     font-size: 0.85rem;
     font-weight: 700;
-    box-shadow: 0 2px 8px rgba(34, 197, 94, 0.30);
+    box-shadow: 0 2px 8px rgba(3, 54, 22, 0.3);
     text-shadow: none;
 }
 
