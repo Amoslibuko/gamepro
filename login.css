@@ -10,7 +10,6 @@ body {
         url('amos2.jpg');
     background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
     background-attachment: fixed;
     display: flex;
     justify-content: center;
@@ -36,12 +35,12 @@ body {
 }
 
 .login-box h2 {
-    color: white;
+    color:blue;
     font-size: 34px;
 }
 
 .login-box p {
-    color: #eeeeee;
+    color: #d40808;
 }
 
 .input-group input {

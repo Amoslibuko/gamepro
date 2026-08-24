@@ -943,7 +943,7 @@ textarea {
 }
 
 .select-yellow {
-    background: var(--accent-warning) !important;
+    background: yellow !important;
 }
 
 .hc-kbd-table {
@@ -990,7 +990,7 @@ textarea {
     border-radius: var(--radius-sm);
     background: rgba(255, 255, 255, 0.08);
     font-weight: 600;
-    color: #e2e8f0;
+    color: #410f91;
     cursor: pointer;
     transition: var(--transition);
     text-shadow: none;

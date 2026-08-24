@@ -70,7 +70,7 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
 
         <h2>GAME PRO</h2>
 
-        <p>Handball Team Management System</p>
+        <p> Falcon Handball Team Management System</p>
 
         <?php if($error!=""){ ?>
 
@@ -96,8 +96,8 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
             </div>
 
             <button type="submit">
-                <i class="fas fa-right-to-bracket"></i>
-                Login
+                <i class="fas fa-right-to-bracket">Login</i>
+                
             </button>
 
         </form>

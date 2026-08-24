@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     let timerInterval = null;
     let targetMatchDate = null;
 
-    // Toggle management drawer overlay
+    // Opening and closing your match settings
     matchHeader.addEventListener("click", () => {
         inputCarrier.style.display = inputCarrier.style.display === "none" ? "block" : "none";
     });
@@ -87,7 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            timerDisplay.style.background = "#2563eb"; // Standard blue focus dynamic state
+            timerDisplay.style.background = "rgb(235, 37, 37)"; // Standard blue focus dynamic state
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
             const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
             const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
@@ -113,9 +113,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 //tactic
-// =========================================================================
-// ADD THIS BLOCK INTO YOUR EXISTING SCRIPT.JS FILE
-// =========================================================================
+
 
 document.addEventListener("DOMContentLoaded", () => {
     // Standard Static Application Array Configuration Library

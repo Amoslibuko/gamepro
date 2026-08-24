@@ -92,7 +92,7 @@ require_once "auth.php";
 </nav>
 
 <section class="page-title" id="dashboard">
-    
+     <!-- next match as title -->
     <section class="card next-match-bar-card">
         <div class="next-match-flex-header" id="match";>
             <div class="flex-title-row"><i class="fa-solid fa-calendar-days"></i> Next match (update)</div>
@@ -100,7 +100,7 @@ require_once "auth.php";
             <div class="opponent-badge-title" id="opponent-display">Loading...</div>
         </div>
         
-        <div class="hidden-inputs-carrier" style="display:none; padding: 15px; margin-top: 5px; background: #f9f9f9; border: 1px solid #ddd;">
+        <div class="hidden-inputs-carrier" style="display:none; padding: 15px; margin-top: 5px; background: #ea1a1a; border: 1px solid #ddd;">
             <input type="text" id="opponent-input" placeholder="Opponent Name" style="margin-bottom: 8px; display: block; width: 100%; padding: 5px;">
             <input type="datetime-local" id="match-time-input" style="margin-bottom: 8px; display: block; width: 100%; padding: 5px;">
             <button id="save-btn" style="padding: 5px 15px; cursor: pointer;">Save Match Data</button>
