@@ -44,6 +44,11 @@ require_once "auth.php";
         <i class="fas fa-chess-board"></i> Match Preparation
     </a>
 </li>
+<li>
+    <a href="#training">
+        <i class="fas fa-dumbbell"></i> Training
+    </a>
+</li>
 
 <li>
     <a href="#field-squad">
@@ -51,11 +56,6 @@ require_once "auth.php";
     </a>
 </li>
 
-<li>
-    <a href="#training">
-        <i class="fas fa-dumbbell"></i> Training
-    </a>
-</li>
 
 <li>
     <a href="#statistics">

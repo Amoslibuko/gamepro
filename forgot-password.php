@@ -1,14 +1,16 @@
 <?php
 session_start();
-
 require_once "database.php";
+
+$db = new CoreDatabase();
+$pdo = $db->connect();
 
 $message = "";
 $error = "";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
-    $email = trim($_POST['email'] ?? '');
+    $email = trim($_POST["email"] ?? "");
 
     if (empty($email)) {
 
@@ -20,12 +22,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     } else {
 
-        $database = new CoreDatabase();
-        $pdo = $database->connect();
-
-        /*
-         * Find the authentication account
-         */
+        // Check whether the email exists in the authentication table
         $stmt = $pdo->prepare("
             SELECT id, email
             FROM authentication
@@ -35,78 +32,18 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
         $stmt->execute([$email]);
 
-        $account = $stmt->fetch(PDO::FETCH_ASSOC);
+        $user = $stmt->fetch();
 
-        if ($account) {
+       if ($user) {
 
-            /*
-             * Generate a secure random token
-             */
-            $token = bin2hex(random_bytes(32));
+    $_SESSION['reset_email'] = $user['email'];
 
-            /*
-             * Store only the hash of the token
-             */
-            $tokenHash = hash('sha256', $token);
+    header("Location: reset-password.php");
+    exit();
 
-            /*
-             * Token expires after 30 minutes
-             */
-            $expiresAt = date(
-                'Y-m-d H:i:s',
-                time() + (30 * 60)
-            );
+} else {
 
-            /*
-             * Remove previous unused reset requests
-             */
-            $delete = $pdo->prepare("
-                DELETE FROM password_resets
-                WHERE authentication_id = ?
-            ");
-
-            $delete->execute([$account['id']]);
-
-            /*
-             * Store the new reset request
-             */
-            $insert = $pdo->prepare("
-                INSERT INTO password_resets
-                (
-                    authentication_id,
-                    token_hash,
-                    expires_at
-                )
-                VALUES (?, ?, ?)
-            ");
-
-            $insert->execute([
-                $account['id'],
-                $tokenHash,
-                $expiresAt
-            ]);
-
-            /*
-             * Reset link
-             *
-             * We will configure email sending
-             * in the next step.
-             */
-            $resetLink = "http://localhost/GAMEPRO/reset-password.php?token=" . urlencode($token);
-
-            /*
-             * TEMPORARY MESSAGE FOR TESTING
-             *
-             * We will replace this with an actual email.
-             */
-            $message = "Reset link generated. For testing: " . $resetLink;
-
-        } else {
-
-            /*
-             * Don't reveal whether an email exists.
-             */
-            $message = "If that email address is registered, a password reset link has been generated.";
+            $error = "No account was found with that email address.";
         }
     }
 }
@@ -117,84 +54,231 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
 <head>
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
 
-<title>Forgot Password - GAME PRO</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<link rel="stylesheet" href="login.css">
+    <title>Forgot Password - GamePro</title>
 
-<link rel="stylesheet"
-href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            font-family: Arial, sans-serif;
+
+            background: #0b1f17;
+        }
+
+        .forgot-container {
+
+            width: 100%;
+            max-width: 420px;
+
+            padding: 35px;
+
+            background: darkgreen;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        h2 {
+
+            margin-top: 0;
+
+            text-align: center;
+
+            color: #ffd700;
+        }
+
+        p {
+
+            text-align: center;
+
+            color: white;
+
+            line-height: 1.5;
+        }
+
+        label {
+
+            display: block;
+
+            margin-bottom: 8px;
+
+            color: white;
+
+            font-weight: bold;
+        }
+
+        input {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            margin-bottom: 15px;
+
+            font-size: 16px;
+
+            outline: none;
+        }
+
+        input:focus {
+
+            box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.3);
+        }
+
+        button {
+
+            width: 100%;
+
+            padding: 13px;
+
+            border: none;
+
+            border-radius: 10px;
+
+            background: #300445;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.2s;
+        }
+
+        button:hover {
+
+            background: #ffffff;
+
+            color: #300445;
+        }
+
+        .success {
+
+            margin-bottom: 15px;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            background: #d4edda;
+
+            color: #155724;
+        }
+
+        .error {
+
+            margin-bottom: 15px;
+
+            padding: 12px;
+
+            border-radius: 8px;
+
+            background: #f8d7da;
+
+            color: #721c24;
+        }
+
+        .back {
+
+            display: block;
+
+            margin-top: 15px;
+
+            text-align: center;
+
+            color: white;
+
+            text-decoration: none;
+        }
+
+        .back:hover {
+
+            color: #ffd700;
+        }
+
+    </style>
 
 </head>
 
 <body>
 
-<div class="login-container">
+<div class="forgot-container">
 
-    <div class="login-box">
+    <h2>Forgot Password?</h2>
 
-        <i class="fas fa-key logo"></i>
+    <p>
+        Enter the email address registered with your GamePro account.
+    </p>
 
-        <h2>Forgot Password?</h2>
+    <?php if (!empty($message)): ?>
 
-        <p>
-            Enter your email address and we will help you reset your password.
-        </p>
+        <div class="success">
+            <?= htmlspecialchars($message) ?>
+        </div>
 
-        <?php if ($error != "") { ?>
+    <?php endif; ?>
 
-            <div class="error">
-                <?php echo htmlspecialchars($error); ?>
-            </div>
 
-        <?php } ?>
+    <?php if (!empty($error)): ?>
 
-        <?php if ($message != "") { ?>
+        <div class="error">
+            <?= htmlspecialchars($error) ?>
+        </div>
 
-            <div class="success">
-                <?php echo htmlspecialchars($message); ?>
-            </div>
+    <?php endif; ?>
 
-        <?php } ?>
 
-        <form method="POST">
+    <form method="POST" action="">
 
-            <div class="input-group">
+        <label for="email">
+            Email Address
+        </label>
 
-                <input
-                    type="email"
-                    name="email"
-                    placeholder="Enter your email address"
-                    required
-                    autocomplete="email">
+        <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+            autocomplete="email"
+        >
 
-            </div>
+        <button type="submit">
+            Continue
+        </button>
 
-            <button type="submit">
+    </form>
 
-                <i class="fas fa-paper-plane"></i>
 
-                Send Reset Link
-
-            </button>
-
-        </form>
-
-        <br>
-
-        <a href="login.php">
-
-            <i class="fas fa-arrow-left"></i>
-
-            Back to Login
-
-        </a>
-
-    </div>
+    <a href="login.php" class="back">
+        ← Back to Login
+    </a>
 
 </div>
 
 </body>
+
 </html>

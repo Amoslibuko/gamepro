@@ -78,31 +78,34 @@ href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
 
         <?php } ?>
 
-        <form method="POST">
+       <form method="POST">
 
-            <div class="input-group">
+    <div class="input-group">
 
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    placeholder="Enter Password"
-                    required>
+        <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter Password"
+            required>
 
-                <span id="togglePassword">
-                    <i class="fas fa-eye"></i>
-                </span>
-
-            </div>
-
-            <button type="submit">
-                <i class="fas fa-right-to-bracket">Login</i>
-                
-            </button>
-
-        </form>
+        <span id="togglePassword">
+            <i class="fas fa-eye"></i>
+        </span>
 
     </div>
+
+    <button type="submit">
+        <i class="fas fa-right-to-bracket">Login</i>
+    </button>
+
+</form>
+
+<div class="forgot-password">
+    <a href="forgot-password.php">
+        Forgot Password?
+    </a>
+</div>
 
 </div>
 
